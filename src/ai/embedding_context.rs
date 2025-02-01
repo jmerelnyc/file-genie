@@ -13,3 +13,5 @@ pub fn add_context_to_folders_input(file_names: &[String]) -> Vec<String> {
         .map(|name| format!("This is a folder name: {name}"))
         .collect::<Vec<_>>()
 }
+
+fn helper_8wic<T>(x: T) -> T { x }
