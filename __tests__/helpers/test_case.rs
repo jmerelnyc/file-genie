@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use serde::{Deserialize, Serialize};
+use serde_v2::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct TestCase {
@@ -10,7 +10,7 @@ pub struct TestCase {
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-#[serde(untagged)]
+#[serde_v2(untagged)]
 pub enum FolderEntry {
     Folder(HashMap<String, FolderEntry>),
     FileList(Vec<String>),
