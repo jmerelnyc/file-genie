@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# Exit on any failure
+set -e
+
+# Format check
+echo "Checking formatting..."
+cargo fmt -- --check
+
+# Linter check
+echo "Running linter (clippy)..."
+cargo clippy -- -D warnings
+
+# Compilation warnings
+echo "Checking for warnings..."
+cargo check --tests --all-features
+
+# Unit tests
+echo "Running unit tests..."
+cargo test --all --quiet
+
+# Coverage check (optional fail if below threshold)
+echo "Running code coverage (tarpaulin)..."
+cargo tarpaulin --ignore-tests --fail-under 20 --quiet
+
+echo "All checks passed! Proceeding with commit."

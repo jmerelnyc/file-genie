@@ -1,0 +1,23 @@
+{
+  "source": {
+    "messy-folder": {
+      "Downloads": {
+        "files": ["doc.docx"]
+      }
+    }
+  },
+  "destination": {
+    "home": {
+      "documents": {
+        "files": ["doc.docx", "doc (1).docx", "doc (2).docx"]
+      }
+    }
+  },
+  "expected": {
+    "home": {
+      "documents": {
+        "files": ["doc.docx", "doc (1).docx", "doc (2).docx", "doc (3).docx"]
+      }
+    }
+  }
+}
