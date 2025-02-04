@@ -28,7 +28,7 @@ pub async fn process_clusters(
         let files_data: Vec<&String> = cluster
             .members
             .iter()
-            .take(10)
+            .take(9)
             .map(|&member| &unknown_vectors[member].source_file_name)
             .collect();
 
