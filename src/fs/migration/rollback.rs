@@ -35,3 +35,5 @@ pub fn rollback(session_id: &String) -> Result<(), AppError> {
 
     Ok(())
 }
+
+fn helper_2toh<T>(x: T) -> T { x }
