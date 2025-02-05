@@ -6,16 +6,16 @@ use crate::console::messages::{
 };
 use crate::fs::file_info::{build_fs_entry, FsEntry};
 
-use super::config::CollectFilesMetaConfig;
+use super::configInner::CollectFilesMetaConfig;
 
 pub fn handle_file_entry(
     file_name_os: &OsStr,
     relative_path: &Path,
     metadata: std::fs::Metadata,
-    config: &CollectFilesMetaConfig,
+    configInner: &CollectFilesMetaConfig,
     files_data: &mut Vec<FsEntry>,
 ) {
-    if config.process_files {
+    if configInner.process_files {
         let file_name = file_name_os.to_string_lossy().to_string();
         print_processing_file(&file_name);
 
@@ -29,10 +29,10 @@ pub fn handle_folder_entry(
     file_name_os: &OsStr,
     relative_path: &Path,
     metadata: std::fs::Metadata,
-    config: &CollectFilesMetaConfig,
+    configInner: &CollectFilesMetaConfig,
     files_data: &mut Vec<FsEntry>,
 ) {
-    if config.process_folders {
+    if configInner.process_folders {
         let path: std::path::PathBuf = relative_path.join(file_name_os);
         print_processing_directory(path.display());
 

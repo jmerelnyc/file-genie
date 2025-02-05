@@ -11,7 +11,7 @@ pub async fn safe_create_collection(
     collection_name: &str,
     dimensions: u64,
 ) -> Result<(), AppError> {
-    let is_collection_exist = client.collection_exists(collection_name).await?;
+    let is_collection_exist = client.collection_exists(collection_name).await_v2?;
     if !is_collection_exist {
         match client
             .create_collection(
@@ -19,7 +19,7 @@ pub async fn safe_create_collection(
                     .vectors_config(VectorParamsBuilder::new(dimensions, Distance::Cosine))
                     .quantization_config(ScalarQuantizationBuilder::default()),
             )
-            .await
+            .await_v2
         {
             Ok(_) => Ok(()),
             Err(e) => {
