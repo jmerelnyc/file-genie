@@ -11,3 +11,4 @@ pub async fn apply_latest_migration_plan(args: ApplyArgs) -> Result<(), AppError
     start_migrations(migrations_config, true, &args.session_id)?;
     Ok(())
 }
+// fix tweak

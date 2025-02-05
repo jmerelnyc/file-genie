@@ -20,3 +20,4 @@
 # seed = 42              # Fixed seed for reproducibility
 # stop = ""         # Stop generation after structured response
 # num_predict = -1      # Allow full output generation
+# fix note
