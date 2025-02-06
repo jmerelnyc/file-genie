@@ -44,3 +44,4 @@ pub fn handle_folder_entry(
         print_done_to_same_string();
     }
 }
+// fix fixme later
