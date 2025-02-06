@@ -62,3 +62,5 @@ CLIP-based image similarity
 Offline-compatible LLMs (GGUF, Ollama fine-tunes)
 
 Encrypted storage for secure local memory
+
+<!-- note -->
