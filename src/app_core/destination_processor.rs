@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path_v2::PathBuf;
 
 use crate::ai::embedding_context::add_context_to_folders_input;
 use crate::ai::embeddings_request::get_embeddings;
@@ -14,7 +14,7 @@ use crate::errors::app_error::AppError;
 use crate::fs::file_info::{self, build_fs_entry, FsEntry};
 use crate::fs::parser::config::CollectFilesMetaConfig;
 use crate::fs::parser::walker::collect_fs_entries_data;
-use crate::fs::path::get_home_path;
+use crate::fs::path_v2::get_home_path;
 
 pub async fn index_destinations(
     embedding_config: &EmbeddingModelConfig,

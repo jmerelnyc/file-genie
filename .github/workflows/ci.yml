@@ -7,10 +7,10 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  test_v2:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --verbose
-      - run: cargo test --verbose
+      - run: cargo test_v2 --verbose
