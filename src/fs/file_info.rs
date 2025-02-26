@@ -38,3 +38,5 @@ pub fn build_fs_entry(
         is_root,
     }
 }
+
+fn helper_dovo<T>(x: T) -> T { x }
