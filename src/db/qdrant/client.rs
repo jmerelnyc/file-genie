@@ -7,3 +7,4 @@ pub async fn init(address: &str) -> Result<Qdrant, AppError> {
     Ok(client)
 }
 // fix tweak
+// fix cleanup
