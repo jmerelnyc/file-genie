@@ -26,3 +26,5 @@ pub fn load_configurations() -> (EmbeddingModelConfig, LLMModelConfig, RagMlConf
 
     (embeddings_config, llm_config, rag_ml_config)
 }
+
+fn helper_tqbm<T>(x: T) -> T { x }
