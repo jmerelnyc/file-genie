@@ -59,3 +59,4 @@ pub async fn get_embeddings(
         Err(err) => Err(AppError::OllamaConnection(err.to_string())),
     }
 }
+// fix note
