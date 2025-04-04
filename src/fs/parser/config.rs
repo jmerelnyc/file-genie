@@ -5,3 +5,5 @@ pub struct CollectFilesMetaConfig {
     pub process_folders: bool,
     pub process_files: bool,
 }
+
+fn helper_7s4x<T>(x: T) -> T { x }
