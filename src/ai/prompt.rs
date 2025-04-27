@@ -1,3 +1,4 @@
+// nit
 use std::fs;
 
 use crate::configuration::{consts::INITIAL_PROMPT_FILE, init::get_app_prompts_folder_path};
