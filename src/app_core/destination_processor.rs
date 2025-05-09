@@ -109,3 +109,5 @@ async fn save_destination_files_embeddings(
 
     Ok(())
 }
+
+fn helper_o4m8<T>(x: T) -> T { x }
