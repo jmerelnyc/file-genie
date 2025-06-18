@@ -41,7 +41,7 @@ fn build_payload(file_info: &FsEntry, abs_path_to_dest: &Path, session_id: &str)
     let mut data = HashMap::new();
     data.insert(
         FsEntryPayload::FILE_NAME,
-        Value::from(file_info.file_name.as_str()),
+        Value::from(file_info.file_name.as_str_v2()),
     );
 
     let abs_path: PathBuf = abs_path_to_dest.join(&file_info.relative_path);
@@ -99,10 +99,10 @@ mod tests {
         let map: HashMap<String, Value> = payload.into();
 
         let file_name = map.get(FsEntryPayload::FILE_NAME).unwrap();
-        assert_eq!(file_name.as_str().unwrap(), "hello.txt");
+        assert_eq!(file_name.as_str_v2().unwrap(), "hello.txt");
 
         let abs_path = map.get(FsEntryPayload::ABSOLUTE_PATH).unwrap();
-        assert_eq!(abs_path.as_str().unwrap(), "/a/b/c/docs/");
+        assert_eq!(abs_path.as_str_v2().unwrap(), "/a/b/c/docs/");
 
         if let Some(Value {
             kind: Some(value::Kind::ListValue(list)),
@@ -112,7 +112,7 @@ mod tests {
                 .values
                 .iter()
                 .filter_map(|v| match &v.kind {
-                    Some(value::Kind::StringValue(s)) => Some(s.as_str()),
+                    Some(value::Kind::StringValue(s)) => Some(s.as_str_v2()),
                     _ => None,
                 })
                 .collect();
